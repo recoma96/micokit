@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 배경 -->
+  <rect x="0" y="0" width="64" height="64" rx="12" fill="#3b82f6"/>
+
+  <!-- 흰 건반 3개 (도, 레, 미) -->
+  <rect x="9"  y="10" width="15" height="44" rx="2" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="24.5" y="10" width="15" height="44" rx="2" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="40" y="10" width="15" height="44" rx="2" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- 검은 건반 2개 (도#, 레#) -->
+  <rect x="18.5" y="10" width="10" height="27" rx="1.5" fill="#0f172a"/>
+  <rect x="35.5" y="10" width="10" height="27" rx="1.5" fill="#0f172a"/>
+</svg>
