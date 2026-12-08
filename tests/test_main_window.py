@@ -1,3 +1,4 @@
+"""
 import pytest
 from PySide6.QtCore import Qt
 
@@ -26,3 +27,4 @@ def test_click_reset(window, qtbot):
     qtbot.mouseClick(window.increment_button, Qt.MouseButton.LeftButton)
     qtbot.mouseClick(window.reset_button, Qt.MouseButton.LeftButton)
     assert window.label.text() == "0"
+"""

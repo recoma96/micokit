@@ -1,39 +1,33 @@
 from PySide6.QtWidgets import (
-    QLabel,
     QMainWindow,
-    QPushButton,
-    QVBoxLayout,
-    QWidget,
+    QStackedWidget,
 )
 
-from micokit.core.counter import Counter
+from micokit.ui.navigator import Navigator, NavigatorPageCode
+from micokit.ui.pages.about_page import AboutPage
+from micokit.ui.pages.c11_copy_velocity_page import C11CopyVelocityPage
+from micokit.ui.pages.main_page import MainPage
 
 
 class MainWindow(QMainWindow):
     def __init__(self) -> None:
         super().__init__()
-        self.setWindowTitle("micokit")
-        self.counter = Counter()
+        self._set_page_navigation()
 
-        self.label = QLabel("0")
-        self.increment_button = QPushButton("Increment")
-        self.reset_button = QPushButton("Reset")
+    def _set_page_navigation(self):
+        self.navigator = Navigator()
 
-        self.increment_button.clicked.connect(self._on_increment)
-        self.reset_button.clicked.connect(self._on_reset)
+        # 스택 및 하위 페이지 구성
+        self.stack = QStackedWidget()
+        self.pages = {
+            NavigatorPageCode.MAIN: MainPage(self.navigator),
+            NavigatorPageCode.C11_COPY_VELOCITY: C11CopyVelocityPage(self.navigator),
+            NavigatorPageCode.ABOUT: AboutPage(self.navigator),
+        }
 
-        layout = QVBoxLayout()
-        layout.addWidget(self.label)
-        layout.addWidget(self.increment_button)
-        layout.addWidget(self.reset_button)
+        for page in self.pages.values():
+            self.stack.addWidget(page)
 
-        central = QWidget()
-        central.setLayout(layout)
-        self.setCentralWidget(central)
+        self.setCentralWidget(self.stack)
 
-    def _on_increment(self) -> None:
-        self.label.setText(str(self.counter.increment()))
-
-    def _on_reset(self) -> None:
-        self.counter.reset()
-        self.label.setText("0")
+        self.navigator.navigate_to.connect(lambda page_name: self.stack.setCurrentWidget(self.pages[page_name]))
