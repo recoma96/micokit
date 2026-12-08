@@ -12,6 +12,7 @@ from micokit.ui.pages.main_page import MainPage
 class MainWindow(QMainWindow):
     def __init__(self) -> None:
         super().__init__()
+        self.resize(600, 400)
         self._set_page_navigation()
 
     def _set_page_navigation(self):
