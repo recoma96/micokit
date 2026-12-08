@@ -1,8 +1,10 @@
 from pathlib import Path
 
-from PySide6.QtWidgets import QFileDialog, QHBoxLayout, QLabel, QLineEdit, QVBoxLayout, QWidget, QPushButton
+from PySide6.QtCore import Qt, QThreadPool
+from PySide6.QtWidgets import QFileDialog, QHBoxLayout, QLabel, QLineEdit, QMessageBox, QProgressDialog, QVBoxLayout, QWidget, QPushButton
 
 from micokit.ui.navigator import Navigator, NavigatorPageCode
+from micokit.ui.workers.velocity_copy_to_cc11 import Cc11CopyWorker
 
 
 class C11CopyVelocityPage(QWidget):
@@ -47,6 +49,7 @@ class C11CopyVelocityPage(QWidget):
     def _reset_file_path(self):
         self.file_layout_path_input.clear()
         self.copy_button.setDisabled(True)
+        self.file_path = None
 
     def _set_button_navigation(self):
         self.back_button.clicked.connect(lambda: self.navigator.emit(NavigatorPageCode.MAIN))
@@ -64,4 +67,30 @@ class C11CopyVelocityPage(QWidget):
             self.copy_button.setDisabled(False)
 
     def _on_run(self):
-        pass
+        if self.file_path is None:
+            return
+
+        self._progress = QProgressDialog("변환 중입니다...", None, 0, 0, self)
+        self._progress.setWindowTitle("작업 중")
+        self._progress.setWindowModality(Qt.WindowModality.WindowModal)
+        self._progress.setMinimumDuration(0)
+        self._progress.show()
+
+        self._worker = Cc11CopyWorker(self.file_path)
+        self._worker.signals.finished.connect(self._on_finished)
+        self._worker.signals.failed.connect(self._on_failed)
+        QThreadPool.globalInstance().start(self._worker)
+
+    def _close_progress(self) -> None:
+        if self._progress is not None:
+            self._progress.close()
+            self._progress = None
+        self._worker = None
+
+    def _on_finished(self, output_path: Path) -> None:
+        self._close_progress()
+        QMessageBox.information(self, "완료 ", f"변환이 완료되었습니다.\n{output_path}")
+
+    def _on_failed(self, message: str) -> None:
+        self._close_progress()
+        QMessageBox.critical(self, "오류", f"변환에 실패했습니다.\n{message}")
