@@ -16,7 +16,7 @@ Velocity 데이터를 CC11로 복사하는 자동화 기능을 시작으로, 장
 
 ## 기술 스택
 
-* UI: Python/PyQT6
+* UI: Python/PySide6
     * React나 Tauri 같은 Typescript 기반을 사용하지 않는 이유는, UI에 집중하지 않을 뿐더러 3개 이상 언어를 괸리하기에는 복잡할 것으로 판단했기 때문입니다.
 * Backend: Python (필요시 Rust 변환 예정)
 
@@ -49,7 +49,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 uv sync
 ```
 
-`.venv` 가상환경이 만들어지고, 앱 의존성(PyQt6)과 개발 의존성(pytest, pytest-qt)이 함께 설치됩니다.
+`.venv` 가상환경이 만들어지고, 앱 의존성(PySide6)과 개발 의존성(pytest, pytest-qt)이 함께 설치됩니다.
 
 ### 의존성 추가
 
