@@ -1,0 +1,27 @@
+QMainWindow {
+    background-color: #FFFFFF;
+}
+
+QPushButton {
+    padding: 6px 14px;
+    border-radius: 4px;
+    background-color: #3b82f6;
+    color: white;
+}
+QPushButton:hover    { background-color: #2563eb; }
+QPushButton:disabled { background-color: #cbd5e1; color: #64748b; }  /* 파일 선택 전 "복사 시작" 버튼 */
+
+/* objectName이 backButton인 버튼만 */
+QPushButton#backButton {
+    background-color: #DDDDDD;
+    color: #334155;
+}
+QPushButton#backButton:hover {
+    background-color: #CCCCCC;
+}
+
+QLineEdit {
+    padding: 4px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+}

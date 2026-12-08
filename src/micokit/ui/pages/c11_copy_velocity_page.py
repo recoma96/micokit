@@ -27,6 +27,7 @@ class C11CopyVelocityPage(QWidget):
 
         self.title_label = QLabel("Velocity를 CC11로 복사하는 페이지입니다.")
         self.back_button = QPushButton("뒤로가기")
+        self.back_button.setObjectName("backButton")
         self.copy_button = QPushButton("복사 시작")
         self.copy_button.setDisabled(True)
 
