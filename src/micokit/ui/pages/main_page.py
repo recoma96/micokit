@@ -1,6 +1,6 @@
 from PySide6.QtWidgets import QLabel, QPushButton, QVBoxLayout, QWidget
 
-from micokit.ui.navigator import Navigator, NavigatorPageCode
+from micokit.ui.navigator import Navigator, MainPageNavigatorPageCode
 
 
 class MainPage(QWidget):
@@ -12,11 +12,11 @@ class MainPage(QWidget):
 
         self.setWindowTitle("Micokit")
         self.title_label = QLabel("Micokit")
-        self.c11_copy_velocity_button = QPushButton("Velocity를 CC11로 복사하러 가기")
+        self.midi_automation_button = QPushButton("미디파일 자동화 작업하러 가기")
         self.about_button = QPushButton("About")
 
         layout.addWidget(self.title_label)
-        layout.addWidget(self.c11_copy_velocity_button)
+        layout.addWidget(self.midi_automation_button)
         layout.addWidget(self.about_button)
 
         self._set_button_navigation()
@@ -24,5 +24,7 @@ class MainPage(QWidget):
         self.setLayout(layout)
 
     def _set_button_navigation(self):
-        self.c11_copy_velocity_button.clicked.connect(lambda: self.navigator.emit(NavigatorPageCode.C11_COPY_VELOCITY))
-        self.about_button.clicked.connect(lambda: self.navigator.emit(NavigatorPageCode.ABOUT))
+        self.midi_automation_button.clicked.connect(
+            lambda: self.navigator.emit(MainPageNavigatorPageCode.MIDI_UPLOAD))
+        self.about_button.clicked.connect(
+            lambda: self.navigator.emit(MainPageNavigatorPageCode.ABOUT))

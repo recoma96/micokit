@@ -3,9 +3,9 @@ from PySide6.QtWidgets import (
     QStackedWidget,
 )
 
-from micokit.ui.navigator import Navigator, NavigatorPageCode
+from micokit.ui.navigator import Navigator, MainPageNavigatorPageCode
 from micokit.ui.pages.about_page import AboutPage
-from micokit.ui.pages.c11_copy_velocity_page import C11CopyVelocityPage
+from micokit.ui.pages.midi_upload_page import MidiUploadPage
 from micokit.ui.pages.main_page import MainPage
 
 
@@ -22,9 +22,9 @@ class MainWindow(QMainWindow):
         # 스택 및 하위 페이지 구성
         self.stack = QStackedWidget()
         self.pages = {
-            NavigatorPageCode.MAIN: MainPage(self.navigator),
-            NavigatorPageCode.C11_COPY_VELOCITY: C11CopyVelocityPage(self.navigator),
-            NavigatorPageCode.ABOUT: AboutPage(self.navigator),
+            MainPageNavigatorPageCode.MAIN: MainPage(self.navigator),
+            MainPageNavigatorPageCode.MIDI_UPLOAD: MidiUploadPage(self.navigator),
+            MainPageNavigatorPageCode.ABOUT: AboutPage(self.navigator),
         }
 
         for page in self.pages.values():

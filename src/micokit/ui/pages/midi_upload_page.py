@@ -1,35 +1,33 @@
 from pathlib import Path
 
-from PySide6.QtCore import Qt, QThreadPool
-from PySide6.QtWidgets import QFileDialog, QHBoxLayout, QLabel, QLineEdit, QMessageBox, QProgressDialog, QVBoxLayout, QWidget, QPushButton
+from PySide6.QtWidgets import QFileDialog, QHBoxLayout, QLabel, QLineEdit, QMessageBox, QVBoxLayout, QWidget, QPushButton
 
-from micokit.ui.navigator import Navigator, NavigatorPageCode
-from micokit.ui.workers.velocity_copy_to_cc11 import Cc11CopyWorker
+from micokit.ui.navigator import Navigator, MainPageNavigatorPageCode
 
 
-class C11CopyVelocityPage(QWidget):
+class MidiUploadPage(QWidget):
+    """작업할 미디파일을 업로드하는 페이지"""
+
     def __init__(self, navigator: Navigator) -> None:
         super().__init__()
         self.navigator = navigator
         self.file_path: Path | None = None
 
-        self.setWindowTitle("Velocity를 CC11로 복사하기")
+        self.setWindowTitle("미디파일 업로드")
 
         self.main_layout = QVBoxLayout()
         self.file_layout = QHBoxLayout()
 
         self.file_layout_path_input = QLineEdit()
-        self.file_layout_path_input.setPlaceholderText("첨부할 파일을 선택하세요.")
+        self.file_layout_path_input.setPlaceholderText("업로드할 미디파일을 선택하세요.")
         self.file_layout_path_input.setReadOnly(True)
 
         self.file_layout_browse_button = QPushButton("파일 첨부")
         self.file_layout_clear_button = QPushButton("초기화")
 
-        self.title_label = QLabel("Velocity를 CC11로 복사하는 페이지입니다.")
+        self.title_label = QLabel("작업할 미디파일을 업로드하세요.")
         self.back_button = QPushButton("뒤로가기")
         self.back_button.setObjectName("backButton")
-        self.copy_button = QPushButton("복사 시작")
-        self.copy_button.setDisabled(True)
 
         self.file_layout.addWidget(self.file_layout_path_input)
         self.file_layout.addWidget(self.file_layout_browse_button)
@@ -37,7 +35,6 @@ class C11CopyVelocityPage(QWidget):
 
         self.main_layout.addWidget(self.title_label)
         self.main_layout.addLayout(self.file_layout)
-        self.main_layout.addWidget(self.copy_button)
         self.main_layout.addWidget(self.back_button)
 
         self.setLayout(self.main_layout)
@@ -45,15 +42,13 @@ class C11CopyVelocityPage(QWidget):
         self._set_button_navigation()
         self.file_layout_browse_button.clicked.connect(self._open_file_dialog)
         self.file_layout_clear_button.clicked.connect(self._reset_file_path)
-        self.copy_button.clicked.connect(self._on_run)
 
     def _reset_file_path(self):
         self.file_layout_path_input.clear()
-        self.copy_button.setDisabled(True)
         self.file_path = None
 
     def _set_button_navigation(self):
-        self.back_button.clicked.connect(lambda: self.navigator.emit(NavigatorPageCode.MAIN))
+        self.back_button.clicked.connect(lambda: self.navigator.emit(MainPageNavigatorPageCode.MAIN))
 
     def _open_file_dialog(self):
         file_path, _ = QFileDialog.getOpenFileName(
@@ -65,22 +60,6 @@ class C11CopyVelocityPage(QWidget):
         if file_path:
             self.file_path = Path(file_path)
             self.file_layout_path_input.setText(file_path)
-            self.copy_button.setDisabled(False)
-
-    def _on_run(self):
-        if self.file_path is None:
-            return
-
-        self._progress = QProgressDialog("변환 중입니다...", None, 0, 0, self)
-        self._progress.setWindowTitle("작업 중")
-        self._progress.setWindowModality(Qt.WindowModality.WindowModal)
-        self._progress.setMinimumDuration(0)
-        self._progress.show()
-
-        self._worker = Cc11CopyWorker(self.file_path)
-        self._worker.signals.finished.connect(self._on_finished)
-        self._worker.signals.failed.connect(self._on_failed)
-        QThreadPool.globalInstance().start(self._worker)
 
     def _close_progress(self) -> None:
         if self._progress is not None:

@@ -1,6 +1,6 @@
 from PySide6.QtWidgets import QLabel, QPushButton, QVBoxLayout, QWidget
 
-from micokit.ui.navigator import Navigator, NavigatorPageCode
+from micokit.ui.navigator import Navigator, MainPageNavigatorPageCode
 
 
 class AboutPage(QWidget):
@@ -22,4 +22,4 @@ class AboutPage(QWidget):
         self._set_button_navigation()
 
     def _set_button_navigation(self):
-        self.back_button.clicked.connect(lambda: self.navigator.emit(NavigatorPageCode.MAIN))
+        self.back_button.clicked.connect(lambda: self.navigator.emit(MainPageNavigatorPageCode.MAIN))
