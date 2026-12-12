@@ -2,11 +2,11 @@ from pathlib import Path
 
 from PySide6.QtWidgets import QFileDialog, QHBoxLayout, QLabel, QLineEdit, QMessageBox, QVBoxLayout, QWidget, QPushButton
 
-from micokit.ui.navigator import Navigator, MainPageNavigatorPageCode
+from micokit.ui.navigator import Navigator, MainWindowNavigatorCode
 
 
-class MidiUploadPage(QWidget):
-    """작업할 미디파일을 업로드하는 페이지"""
+class MidiUploadWidget(QWidget):
+    """작업할 미디파일을 업로드하는 위젯"""
 
     def __init__(self, navigator: Navigator) -> None:
         super().__init__()
@@ -48,7 +48,7 @@ class MidiUploadPage(QWidget):
         self.file_path = None
 
     def _set_button_navigation(self):
-        self.back_button.clicked.connect(lambda: self.navigator.emit(MainPageNavigatorPageCode.MAIN))
+        self.back_button.clicked.connect(lambda: self.navigator.emit(MainWindowNavigatorCode.MAIN))
 
     def _open_file_dialog(self):
         file_path, _ = QFileDialog.getOpenFileName(

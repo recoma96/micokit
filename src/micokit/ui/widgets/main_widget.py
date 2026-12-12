@@ -1,9 +1,9 @@
 from PySide6.QtWidgets import QLabel, QPushButton, QVBoxLayout, QWidget
 
-from micokit.ui.navigator import Navigator, MainPageNavigatorPageCode
+from micokit.ui.navigator import Navigator, MainWindowNavigatorCode
 
 
-class MainPage(QWidget):
+class MainWidget(QWidget):
     def __init__(self, navigator: Navigator):
         super().__init__()
         self.navigator = navigator
@@ -25,6 +25,6 @@ class MainPage(QWidget):
 
     def _set_button_navigation(self):
         self.midi_automation_button.clicked.connect(
-            lambda: self.navigator.emit(MainPageNavigatorPageCode.MIDI_UPLOAD))
+            lambda: self.navigator.emit(MainWindowNavigatorCode.MIDI_UPLOAD))
         self.about_button.clicked.connect(
-            lambda: self.navigator.emit(MainPageNavigatorPageCode.ABOUT))
+            lambda: self.navigator.emit(MainWindowNavigatorCode.ABOUT))

@@ -3,10 +3,10 @@ from PySide6.QtWidgets import (
     QStackedWidget,
 )
 
-from micokit.ui.navigator import Navigator, MainPageNavigatorPageCode
-from micokit.ui.pages.about_page import AboutPage
-from micokit.ui.pages.midi_upload_page import MidiUploadPage
-from micokit.ui.pages.main_page import MainPage
+from micokit.ui.navigator import Navigator, MainWindowNavigatorCode
+from micokit.ui.widgets.about_widget import AboutWidget
+from micokit.ui.widgets.midi_upload_widget import MidiUploadWidget
+from micokit.ui.widgets.main_widget import MainWidget
 
 
 class MainWindow(QMainWindow):
@@ -14,22 +14,22 @@ class MainWindow(QMainWindow):
         super().__init__()
         self.setWindowTitle("micokit")
         self.resize(600, 400)
-        self._set_page_navigation()
+        self._set_widget_navigation()
 
-    def _set_page_navigation(self):
+    def _set_widget_navigation(self):
         self.navigator = Navigator()
 
-        # 스택 및 하위 페이지 구성
+        # 스택 및 하위 위젯 구성
         self.stack = QStackedWidget()
-        self.pages = {
-            MainPageNavigatorPageCode.MAIN: MainPage(self.navigator),
-            MainPageNavigatorPageCode.MIDI_UPLOAD: MidiUploadPage(self.navigator),
-            MainPageNavigatorPageCode.ABOUT: AboutPage(self.navigator),
+        self.widgets = {
+            MainWindowNavigatorCode.MAIN: MainWidget(self.navigator),
+            MainWindowNavigatorCode.MIDI_UPLOAD: MidiUploadWidget(self.navigator),
+            MainWindowNavigatorCode.ABOUT: AboutWidget(self.navigator),
         }
 
-        for page in self.pages.values():
-            self.stack.addWidget(page)
+        for widget in self.widgets.values():
+            self.stack.addWidget(widget)
 
         self.setCentralWidget(self.stack)
 
-        self.navigator.navigate_to.connect(lambda page_name: self.stack.setCurrentWidget(self.pages[page_name]))
+        self.navigator.navigate_to.connect(lambda widget_name: self.stack.setCurrentWidget(self.widgets[widget_name]))
