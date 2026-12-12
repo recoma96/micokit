@@ -1,4 +1,4 @@
-from PySide6.QtWidgets import QLabel, QPushButton, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QWidget
 
 from micokit.ui.navigator import Navigator, MainWindowNavigatorCode
 from micokit.ui.widgets.main.ui import UiMainWindow

@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from PySide6.QtWidgets import QFileDialog, QHBoxLayout, QLabel, QLineEdit, QMessageBox, QVBoxLayout, QWidget, QPushButton
+from PySide6.QtWidgets import QFileDialog, QMessageBox, QWidget
 
 from micokit.ui.navigator import Navigator, MainWindowNavigatorCode
 from micokit.ui.widgets.midi_upload.ui import UiMidiUploadWidget
