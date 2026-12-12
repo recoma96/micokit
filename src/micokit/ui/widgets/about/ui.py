@@ -9,6 +9,7 @@ class UiAboutWidget(UiWidget):
 
         self.title_label = QLabel("micokit is a MIDI utility tool.")
         self.back_button = QPushButton("뒤로")
+        self.back_button.setObjectName("backButton")
 
         self.layout.addWidget(self.title_label)
         self.layout.addWidget(self.back_button)

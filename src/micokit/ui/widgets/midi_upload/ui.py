@@ -19,12 +19,16 @@ class UiMidiUploadWidget(UiWidget):
         self.back_button = QPushButton("뒤로가기")
         self.back_button.setObjectName("backButton")
 
+        self.upload_button = QPushButton("업로드")
+        self.upload_button.setDisabled(True)
+
         self.file_layout.addWidget(self.file_layout_path_input)
         self.file_layout.addWidget(self.file_layout_browse_button)
         self.file_layout.addWidget(self.file_layout_clear_button)
 
         self.main_layout.addWidget(self.title_label)
         self.main_layout.addLayout(self.file_layout)
+        self.main_layout.addWidget(self.upload_button)
         self.main_layout.addWidget(self.back_button)
 
         widget.setLayout(self.main_layout)

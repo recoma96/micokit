@@ -13,11 +13,12 @@ QPushButton:disabled { background-color: #cbd5e1; color: #64748b; }  /* 파일 �
 
 /* objectName이 backButton인 버튼만 */
 QPushButton#backButton {
-    background-color: #DDDDDD;
+    background-color: #FFFFFF;
     color: #334155;
+    border: 1px solid #cbd5e1;
 }
 QPushButton#backButton:hover {
-    background-color: #CCCCCC;
+    background-color: #f1f5f9;
 }
 
 QLineEdit {
