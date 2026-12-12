@@ -4,9 +4,9 @@ from PySide6.QtWidgets import (
 )
 
 from micokit.ui.navigator import Navigator, MainWindowNavigatorCode
-from micokit.ui.widgets.about_widget import AboutWidget
-from micokit.ui.widgets.midi_upload_widget import MidiUploadWidget
-from micokit.ui.widgets.main_widget import MainWidget
+from micokit.ui.widgets.about.widget import AboutWidget
+from micokit.ui.widgets.midi_upload.widget import MidiUploadWidget
+from micokit.ui.widgets.main.widget import MainWidget
 
 
 class MainWindow(QMainWindow):
