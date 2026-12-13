@@ -17,6 +17,19 @@ class MidiWorkspaceWidget(QWidget):
         self.ui.setup_ui(self)
 
         self._set_menu_actions()
+        self._set_track_selection()
+
+    def _set_track_selection(self):
+        for checkbox in self.ui.track_checkboxes:
+            checkbox.toggled.connect(self._update_track_actions)
+
+    def _selected_track_indexes(self) -> list[int]:
+        return [index for index, checkbox in enumerate(self.ui.track_checkboxes) if checkbox.isChecked()]
+
+    def _update_track_actions(self):
+        # 선택된 트랙이 1개 이상일 때만 트랙 단위 작업을 활성화
+        has_selection = len(self._selected_track_indexes()) > 0
+        self.ui.copy_velocity_to_cc11_action.setEnabled(has_selection)
 
     def _set_menu_actions(self):
         self.ui.save_action.triggered.connect(self._save)

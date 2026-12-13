@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from PySide6.QtWidgets import QFrame, QLabel, QMenuBar, QScrollArea, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QCheckBox, QFrame, QHBoxLayout, QLabel, QMenuBar, QScrollArea, QVBoxLayout, QWidget
 from PySide6.QtGui import QAction, QKeySequence
 from mido import MetaMessage, MidiFile, MidiTrack
 
@@ -43,6 +43,7 @@ class UiMidiWorkspaceWidget(UiWidget):
         self.tool_menu = self.menu_bar.addMenu("도구(&T)")
         
         self.copy_velocity_to_cc11_action = QAction("Velocity → CC11 복사", widget)
+        self.copy_velocity_to_cc11_action.setDisabled(True)    # 트랙을 1개 이상 선택하면 활성화
         
         self.tool_menu.addAction(self.copy_velocity_to_cc11_action)
 
@@ -64,12 +65,24 @@ class UiMidiWorkspaceWidget(UiWidget):
         self.track_list_layout = QVBoxLayout(self.track_list_container)
         self.track_list_layout.setContentsMargins(0, 0, 0, 0)
 
+        # 트랙 선택 체크박스. 인덱스가 self.midi.tracks의 인덱스와 같다.
+        self.track_checkboxes: list[QCheckBox] = []
         for index, track in enumerate(self.midi.tracks):
-            self.track_list_layout.addWidget(self._create_track_item(index, track))
+            self.track_list_layout.addLayout(self._create_track_row(index, track))
         self.track_list_layout.addStretch()                 # 트랙이 적을 때 항목을 위쪽으로 모음
 
         self.track_scroll_area.setWidget(self.track_list_container)
         self.main_layout.addWidget(self.track_scroll_area)
+
+    def _create_track_row(self, index: int, track: MidiTrack) -> QHBoxLayout:
+        """[체크박스][트랙 카드] 한 줄"""
+        checkbox = QCheckBox()
+        self.track_checkboxes.append(checkbox)
+
+        row = QHBoxLayout()
+        row.addWidget(checkbox)
+        row.addWidget(self._create_track_item(index, track), stretch=1)
+        return row
 
     def _create_track_item(self, index: int, track: MidiTrack) -> QFrame:
         track_name = self._read_track_name(track)
