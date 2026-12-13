@@ -26,3 +26,25 @@ QLineEdit {
     border: 1px solid #cbd5e1;
     border-radius: 4px;
 }
+
+/* MIDI 작업 공간 */
+QLabel#midiFileNameLabel {
+    font-size: 16px;
+    font-weight: bold;
+    color: #0f172a;
+}
+
+QScrollArea#trackScrollArea,
+QWidget#trackListContainer {
+    background-color: transparent;
+}
+
+QFrame#trackItem {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+}
+
+QLabel#trackNameLabel {
+    font-weight: bold;
+}
