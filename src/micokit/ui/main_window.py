@@ -37,7 +37,11 @@ class MainWindow(QMainWindow):
 
         self.setCentralWidget(self.stack)
 
-        self.navigator.navigate_to.connect(lambda widget_name: self.stack.setCurrentWidget(self.widgets[widget_name]))
+        self.navigator.navigate_to.connect(self._navigate)
+
+    def _navigate(self, widget_name: MainWindowNavigatorCode):
+        self.stack.setCurrentWidget(self.widgets[widget_name])
+        self._close_midi_workspace()    # 고정 화면으로 이동하면 작업 공간은 정리
 
     def _set_extension_signal_controls(self):
         upload_widget: MidiUploadWidget = self.widgets[MainWindowNavigatorCode.MIDI_UPLOAD]

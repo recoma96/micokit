@@ -1,7 +1,7 @@
 from PySide6.QtWidgets import QWidget
 from mido import MidiFile
 
-from micokit.ui.navigator import Navigator
+from micokit.ui.navigator import Navigator, MainWindowNavigatorCode
 from micokit.ui.widgets.midi_workspace.ui import UiMidiWorkspaceWidget
 
 
@@ -44,7 +44,9 @@ class MidiWorkspaceWidget(QWidget):
         pass
 
     def _close(self):
-        pass
+        # TODO: CC11 복사 등으로 변경 사항이 생긴 뒤 저장하지 않았다면,
+        #       나가기 전에 "저장하고 나가시겠습니까?" 다이얼로그를 띄워야 한다.
+        self.navigator.emit(MainWindowNavigatorCode.MAIN)
 
     def _copy_velocity_to_c11(self):
         pass
