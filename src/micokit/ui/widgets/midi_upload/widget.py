@@ -1,13 +1,18 @@
 from pathlib import Path
 
 from PySide6.QtWidgets import QFileDialog, QMessageBox, QWidget
+from PySide6.QtCore import Signal
+from mido import MidiFile
 
+from micokit.core.midi_loader import load_midi
 from micokit.ui.navigator import Navigator, MainWindowNavigatorCode
 from micokit.ui.widgets.midi_upload.ui import UiMidiUploadWidget
 
 
 class MidiUploadWidget(QWidget):
     """작업할 미디파일을 업로드하는 위젯"""
+    midi_upload_success_signal = Signal(MidiFile)
+    
 
     def __init__(self, navigator: Navigator) -> None:
         super().__init__()
@@ -19,9 +24,11 @@ class MidiUploadWidget(QWidget):
         self._set_button_navigation()
         self.ui.file_layout_browse_button.clicked.connect(self._open_file_dialog)
         self.ui.file_layout_clear_button.clicked.connect(self._reset_file_path)
+        self.ui.upload_button.clicked.connect(self._upload)
 
     def _reset_file_path(self):
         self.ui.file_layout_path_input.clear()
+        self.ui.upload_button.setDisabled(True)
         self.file_path = None
 
     def _set_button_navigation(self):
@@ -37,17 +44,23 @@ class MidiUploadWidget(QWidget):
         if file_path:
             self.file_path = Path(file_path)
             self.ui.file_layout_path_input.setText(file_path)
+            self.ui.upload_button.setDisabled(False)
 
-    def _close_progress(self) -> None:
-        if self._progress is not None:
-            self._progress.close()
-            self._progress = None
-        self._worker = None
+    def _upload(self):
+        if self.file_path is None:
+            QMessageBox.warning(self, "파일이 없어요", "업로드할 미디 파일을 선택해 주세요")
+            return
 
-    def _on_finished(self, output_path: Path) -> None:
-        self._close_progress()
-        QMessageBox.information(self, "완료 ", f"변환이 완료되었습니다.\n{output_path}")
+        self.ui.set_uploading_progress(self)
+        self.ui.uploading_progress.show()
 
-    def _on_failed(self, message: str) -> None:
-        self._close_progress()
-        QMessageBox.critical(self, "오류", f"변환에 실패했습니다.\n{message}")
+        try:
+            midi = load_midi(self.file_path)
+        except (TypeError, FileNotFoundError, RuntimeError) as e:
+            err_msg = str(e)
+            QMessageBox.warning(self, "업로드 실패!", err_msg)
+            return
+        else:
+            self.midi_upload_success_signal.emit(midi)
+        finally:
+            self.ui.uploading_progress.close()

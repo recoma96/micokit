@@ -1,4 +1,5 @@
-from PySide6.QtWidgets import QHBoxLayout, QLabel, QLineEdit, QVBoxLayout, QWidget, QPushButton
+from PySide6.QtWidgets import QHBoxLayout, QLabel, QLineEdit, QProgressDialog, QVBoxLayout, QWidget, QPushButton
+from PySide6.QtCore import Qt
 
 from micokit.ui.widgets.base import UiWidget
 
@@ -32,3 +33,14 @@ class UiMidiUploadWidget(UiWidget):
         self.main_layout.addWidget(self.back_button)
 
         widget.setLayout(self.main_layout)
+
+        self.uploading_progress: QProgressDialog | None = None
+
+    def set_uploading_progress(self, widget: QWidget):
+        if self.uploading_progress is not None:
+            return
+
+        self.uploading_progress = QProgressDialog("업로드 중입니다...", None, 0, 0, widget)
+        self.uploading_progress.setWindowTitle("업로드")
+        self.uploading_progress.setWindowModality(Qt.WindowModality.WindowModal)
+        self.uploading_progress.setMinimumDuration(2)

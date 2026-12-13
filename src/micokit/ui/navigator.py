@@ -9,7 +9,6 @@ class MainWindowNavigatorCode(StrEnum):
     ABOUT = "about"
 
 
-
 class Navigator(QObject):
     navigate_to = Signal(MainWindowNavigatorCode)
 
