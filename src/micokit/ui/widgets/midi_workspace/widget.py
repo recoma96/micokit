@@ -13,5 +13,25 @@ class MidiWorkspaceWidget(QWidget):
         self.navigator = navigator
         self.midi = midi
 
-        self.ui = UiMidiWorkspaceWidget()
+        self.ui = UiMidiWorkspaceWidget(midi)
         self.ui.setup_ui(self)
+
+        self._set_menu_actions()
+
+    def _set_menu_actions(self):
+        self.ui.save_action.triggered.connect(self._save)
+        self.ui.save_as_action.triggered.connect(self._save_as)
+        self.ui.close_action.triggered.connect(self._close)
+        self.ui.copy_velocity_to_cc11_action.triggered.connect(self._copy_velocity_to_c11)
+
+    def _save(self):
+        pass
+
+    def _save_as(self):
+        pass
+
+    def _close(self):
+        pass
+
+    def _copy_velocity_to_c11(self):
+        pass
