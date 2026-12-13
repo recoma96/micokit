@@ -67,6 +67,7 @@ class UiMidiWorkspaceWidget(UiWidget):
 
         # 트랙 선택 체크박스. 인덱스가 self.midi.tracks의 인덱스와 같다.
         self.track_checkboxes: list[QCheckBox] = []
+        self.track_names: list[str | None] = []              # 디코딩한 트랙명. 인덱스는 위와 같다.
         for index, track in enumerate(self.midi.tracks):
             self.track_list_layout.addLayout(self._create_track_row(index, track))
         self.track_list_layout.addStretch()                 # 트랙이 적을 때 항목을 위쪽으로 모음
@@ -86,6 +87,7 @@ class UiMidiWorkspaceWidget(UiWidget):
 
     def _create_track_item(self, index: int, track: MidiTrack) -> QFrame:
         track_name = self._read_track_name(track)
+        self.track_names.append(track_name)
 
         item = QFrame()
         item.setObjectName("trackItem")

@@ -48,3 +48,13 @@ QFrame#trackItem {
 QLabel#trackNameLabel {
     font-weight: bold;
 }
+
+/* 다이얼로그 공통 */
+QLabel#dialogSectionLabel {
+    font-weight: bold;
+    margin-top: 6px;
+}
+
+QLabel#dialogErrorLabel {
+    color: #dc2626;
+}

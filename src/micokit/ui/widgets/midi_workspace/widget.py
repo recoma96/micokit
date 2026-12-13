@@ -1,8 +1,9 @@
-from PySide6.QtWidgets import QWidget
+from PySide6.QtWidgets import QDialog, QWidget
 from mido import MidiFile
 
 from micokit.ui.navigator import Navigator, MainWindowNavigatorCode
 from micokit.ui.widgets.midi_workspace.ui import UiMidiWorkspaceWidget
+from micokit.ui.widgets.midi_workspace.velocity_copy_to_cc11_dialog.dialog import VelocityCopyToCc11Dialog
 
 
 class MidiWorkspaceWidget(QWidget):
@@ -49,4 +50,10 @@ class MidiWorkspaceWidget(QWidget):
         self.navigator.emit(MainWindowNavigatorCode.MAIN)
 
     def _copy_velocity_to_c11(self):
-        pass
+        tracks = [(index, self.ui.track_names[index]) for index in self._selected_track_indexes()]
+        dialog = VelocityCopyToCc11Dialog(tracks, self)
+        if dialog.exec() != QDialog.DialogCode.Accepted:
+            return
+
+        cc11_min, cc11_max = dialog.cc11_range()
+        # TODO: 다음 단계에서 선택한 트랙에 Velocity → CC11 복사 처리
