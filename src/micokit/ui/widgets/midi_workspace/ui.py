@@ -1,6 +1,17 @@
 from pathlib import Path
 
-from PySide6.QtWidgets import QCheckBox, QFrame, QHBoxLayout, QLabel, QMenuBar, QScrollArea, QVBoxLayout, QWidget
+from PySide6.QtWidgets import (
+    QCheckBox,
+    QFrame,
+    QHBoxLayout,
+    QLabel,
+    QMenuBar,
+    QProgressDialog,
+    QScrollArea,
+    QVBoxLayout,
+    QWidget,
+)
+from PySide6.QtCore import Qt
 from PySide6.QtGui import QAction, QKeySequence
 from mido import MetaMessage, MidiFile, MidiTrack
 
@@ -19,6 +30,19 @@ class UiMidiWorkspaceWidget(UiWidget):
         self._set_menu_bar(widget)
         self._set_file_name_label()
         self._set_track_list()
+
+        self.velocity_copy_to_cc11_progress: QProgressDialog | None = None
+
+    def set_velocity_copy_to_cc11_progress(self, widget: QWidget, track_count: int):
+        # 복사할 트랙 수가 매번 다르므로, 다이얼로그는 한 번만 만들고 범위와 값은 매번 다시 설정한다.
+        if self.velocity_copy_to_cc11_progress is None:
+            self.velocity_copy_to_cc11_progress = QProgressDialog("Velocity → CC11 복사 중입니다...", None, 0, track_count, widget)
+            self.velocity_copy_to_cc11_progress.setWindowTitle("Velocity → CC11 복사")
+            self.velocity_copy_to_cc11_progress.setWindowModality(Qt.WindowModality.WindowModal)
+            self.velocity_copy_to_cc11_progress.setMinimumDuration(0)
+
+        self.velocity_copy_to_cc11_progress.setRange(0, track_count)
+        self.velocity_copy_to_cc11_progress.setValue(0)
 
     def _set_menu_bar(self, widget: QWidget):
         self.menu_bar = QMenuBar()
