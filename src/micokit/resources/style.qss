@@ -27,6 +27,47 @@ QLineEdit {
     border-radius: 4px;
 }
 
+/* 메인 화면 */
+QLabel#mainTitleLabel {
+    font-size: 24px;
+    font-weight: bold;
+    color: #0f172a;
+    margin-top: 12px;
+}
+
+QLabel#mainSubtitleLabel {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 16px;    /* 그림과 띄우기 */
+}
+
+QLabel#mainDescriptionLabel {
+    margin-top: 16px;       /* 그림과 띄우기 */
+    margin-bottom: 8px;     /* 버튼과 띄우기 */
+}
+
+/* About 화면 */
+QLabel#aboutAppNameLabel {
+    font-size: 24px;
+    font-weight: bold;
+    color: #0f172a;
+}
+
+QLabel#aboutAppFullNameLabel {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+QLabel#aboutMutedLabel {
+    color: #64748b;
+}
+
+QLabel#aboutSectionLabel {
+    font-weight: bold;
+    margin-top: 24px;
+}
+
 /* MIDI 작업 공간 */
 QLabel#midiFileNameLabel {
     font-size: 16px;

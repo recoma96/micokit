@@ -16,7 +16,7 @@ class MainWindow(QMainWindow):
     def __init__(self) -> None:
         super().__init__()
         self.setWindowTitle("micokit")
-        self.resize(600, 400)
+        self.resize(800, 600)
 
         self.midi_workspace: MidiWorkspaceWidget | None = None
         self._set_widget_navigation()
