@@ -113,10 +113,40 @@ class MidiWorkspaceWidget(QWidget):
             return None
         return Path(dialog.selectedFiles()[0])
 
+    def confirm_close(self) -> bool:
+        """작업 공간을 닫아도 되는지 확인한다. 닫아도 되면 True.
+
+        메뉴의 닫기와 창의 X 버튼(MainWindow.closeEvent) 양쪽에서 쓴다.
+        저장하지 않은 변경 사항이 없으면 묻지 않고 True를 돌려준다.
+        """
+        if not self.is_modified:
+            return True
+
+        # 표준 버튼 문구는 영어로 나오므로 직접 한글로 바꾼다.
+        box = QMessageBox(
+            QMessageBox.Icon.Question,
+            "저장 확인",
+            "변경 사항을 저장하고 나가시겠습니까?",
+            QMessageBox.StandardButton.Save
+            | QMessageBox.StandardButton.Discard
+            | QMessageBox.StandardButton.Cancel,
+            self,
+        )
+        box.button(QMessageBox.StandardButton.Save).setText("저장")
+        box.button(QMessageBox.StandardButton.Discard).setText("저장 안 함")
+        box.button(QMessageBox.StandardButton.Cancel).setText("취소")
+        box.exec()
+
+        # Esc나 창의 X로 닫으면 취소 버튼을 누른 것으로 처리된다.
+        answer = box.standardButton(box.clickedButton())
+        if answer == QMessageBox.StandardButton.Save:
+            self._save()
+            return not self.is_modified     # 저장에 실패하거나 취소하면 닫지 않는다
+        return answer == QMessageBox.StandardButton.Discard
+
     def _close(self):
-        # TODO: CC11 복사 등으로 변경 사항이 생긴 뒤 저장하지 않았다면,
-        #       나가기 전에 "저장하고 나가시겠습니까?" 다이얼로그를 띄워야 한다.
-        self.navigator.emit(MainWindowNavigatorCode.MAIN)
+        if self.confirm_close():
+            self.navigator.emit(MainWindowNavigatorCode.MAIN)
 
     def _copy_velocity_to_c11(self):
         tracks = [(index, self.ui.track_names[index]) for index in self._selected_track_indexes()]

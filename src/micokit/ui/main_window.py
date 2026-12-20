@@ -1,3 +1,4 @@
+from PySide6.QtGui import QCloseEvent
 from PySide6.QtWidgets import (
     QMainWindow,
     QStackedWidget,
@@ -52,6 +53,13 @@ class MainWindow(QMainWindow):
         self.midi_workspace = MidiWorkspaceWidget(self.navigator, midi)
         self.stack.addWidget(self.midi_workspace)
         self.stack.setCurrentWidget(self.midi_workspace)
+
+    def closeEvent(self, event: QCloseEvent):
+        # 창의 X 버튼으로 앱을 끌 때, 저장하지 않은 작업 공간이 있으면 먼저 확인한다.
+        if self.midi_workspace is not None and not self.midi_workspace.confirm_close():
+            event.ignore()      # 앱 종료 취소
+            return
+        event.accept()
 
     def _close_midi_workspace(self):
         if self.midi_workspace is None:
