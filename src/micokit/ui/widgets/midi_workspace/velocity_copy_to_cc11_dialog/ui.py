@@ -30,6 +30,7 @@ class UiVelocityCopyToCc11Dialog(UiWidget):
         self._set_description()
         self._set_track_list()
         self._set_range_inputs()
+        self._set_overwrite_warning()
         self._set_buttons()
 
     def _set_description(self):
@@ -85,6 +86,16 @@ class UiVelocityCopyToCc11Dialog(UiWidget):
         self.main_layout.addWidget(self.range_title_label)
         self.main_layout.addLayout(self.range_form_layout)
         self.main_layout.addWidget(self.range_error_label)
+
+    def _set_overwrite_warning(self):
+        # 복사하면 기존 CC11이 모두 지워지므로, 버튼 바로 위에 항상 보이게 둔다.
+        self.overwrite_warning_label = QLabel(
+            "주의: 복사하면 대상 트랙에 있던 기존 CC11 정보는 모두 지워지고 새 값으로 덮어씁니다."
+        )
+        self.overwrite_warning_label.setObjectName("dialogWarningLabel")
+        self.overwrite_warning_label.setWordWrap(True)
+
+        self.main_layout.addWidget(self.overwrite_warning_label)
 
     def _set_buttons(self):
         self.button_box = QDialogButtonBox(

@@ -58,3 +58,8 @@ QLabel#dialogSectionLabel {
 QLabel#dialogErrorLabel {
     color: #dc2626;
 }
+
+QLabel#dialogWarningLabel {
+    color: #dc2626;
+    margin-top: 6px;
+}
