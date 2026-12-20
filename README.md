@@ -2,6 +2,8 @@
 
 **MI**di **CO**mposition tool**KIT**
 
+![](/doc-assets/display.gif)
+
 
 미디 임포트 시, 일부 전처리 작업을 도와줄 자동화 데스크탑 앱 프로젝트
 
