@@ -59,6 +59,11 @@ QLabel#dialogErrorLabel {
     color: #dc2626;
 }
 
+QLabel#saveRequiredLabel {
+    color: #d97706;
+    font-weight: bold;
+}
+
 QLabel#dialogWarningLabel {
     color: #dc2626;
     margin-top: 6px;

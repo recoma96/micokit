@@ -28,7 +28,7 @@ class UiMidiWorkspaceWidget(UiWidget):
         self.main_layout = QVBoxLayout()
         widget.setLayout(self.main_layout)
         self._set_menu_bar(widget)
-        self._set_file_name_label()
+        self._set_header()
         self._set_track_list()
 
         self.velocity_copy_to_cc11_progress: QProgressDialog | None = None
@@ -71,11 +71,22 @@ class UiMidiWorkspaceWidget(UiWidget):
         
         self.tool_menu.addAction(self.copy_velocity_to_cc11_action)
 
-    def _set_file_name_label(self):
+    def _set_header(self):
+        """[파일명 ............ 저장 필요] 한 줄"""
         file_name = Path(self.midi.filename).name if self.midi.filename else "(이름 없는 파일)"
         self.file_name_label = QLabel(file_name)
         self.file_name_label.setObjectName("midiFileNameLabel")
-        self.main_layout.addWidget(self.file_name_label)
+
+        # 저장하지 않은 변경 사항이 있을 때만 보인다.
+        self.save_required_label = QLabel("저장 필요")
+        self.save_required_label.setObjectName("saveRequiredLabel")
+        self.save_required_label.hide()
+
+        self.header_layout = QHBoxLayout()
+        self.header_layout.addWidget(self.file_name_label)
+        self.header_layout.addStretch()
+        self.header_layout.addWidget(self.save_required_label)
+        self.main_layout.addLayout(self.header_layout)
 
     def _set_track_list(self):
         # 스크롤 영역 안에 트랙 목록 컨테이너를 넣는다. 창 높이를 넘으면 세로 스크롤이 생긴다.
