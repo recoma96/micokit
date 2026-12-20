@@ -1,10 +1,10 @@
 [project]
 name = "micokit"
-version = "0.1.0"
+version = "1.0.0"
 description = "Add your description here"
 readme = "README.md"
 authors = [
-    { name = "recoma", email = "seokbong60@gmail.com" }
+    { name = "Rècoma(Ha Jeong Hyun)", email = "seokbong60@gmail.com" }
 ]
 requires-python = ">=3.14"
 dependencies = [
